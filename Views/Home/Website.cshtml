@@ -1,0 +1,266 @@
+@model SchoolManagementSystem.Models.DashboardViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holy Child Public School — Official Website</title>
+    <link rel="stylesheet" href="~/css/public-site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="top-strip">
+        <div>Admissions Helpline: +91-8791167545 | Email: info@holychildschool.in</div>
+        <div>Admissions Open for Academic Session 2026-27 — <a href="#inquiry">Apply Online</a></div>
+    </div>
+
+    <header class="main-header">
+        <div class="nav-inner">
+            <a href="#top" class="school-logo">
+                <div class="logo-crest">HC</div>
+                <div class="logo-text">
+                    <strong>Holy Child Public School</strong>
+                    <span>CBSE Affiliated | Day & Residential Campus</span>
+                </div>
+            </a>
+
+            <nav class="menu-bar">
+                <div class="menu-item"><a class="menu-link" href="#top">Home</a></div>
+                <div class="menu-item"><a class="menu-link" href="#about">About Us</a></div>
+                <div class="menu-item">
+                    <a class="menu-link" href="#academics">Academics ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="#academics">Primary Wing (I - V)</a>
+                        <a href="#academics">Middle Wing (VI - VIII)</a>
+                        <a href="#academics">Senior Secondary (IX - XII)</a>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link" href="#campus">Campus Life ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="#campus">Residential Hostels</a>
+                        <a href="#campus">Smart Labs & Library</a>
+                        <a href="#campus">Sports & Co-Curricular</a>
+                    </div>
+                </div>
+                <div class="menu-item"><a class="menu-link" href="#notices">Notices</a></div>
+                <div class="menu-item"><a class="menu-link" href="#inquiry">Admissions</a></div>
+                <a class="btn-primary-nav" asp-controller="Home" asp-action="Login">Admin CRM Login</a>
+            </nav>
+        </div>
+    </header>
+
+    @if (TempData["Toast"] != null)
+    {
+        <div style="padding:0 24px;">
+            <div class="toast-light">@TempData["Toast"]</div>
+        </div>
+    }
+
+    <section id="top" class="hero-3d-wrap">
+        <div class="hero-3d-stage" id="heroStage">
+            <div class="slide active">
+                <img src="~/images/campus_front.jpg" alt="Holy Child Public School Campus" />
+                <div class="slide-overlay">
+                    <div class="slide-content">
+                        <span class="slide-tag">Admissions Open 2026-27</span>
+                        <h1>Inspiring Academic Excellence & Character Building</h1>
+                        <p>Experience a green residential campus, experienced faculty, smart digital classrooms, and instant SMS/Email parent updates.</p>
+                        <a href="#inquiry" class="btn-gold">Apply for Admission</a>
+                        <a href="#academics" class="btn-outline-white">Explore Academics</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="~/images/campus_classroom.jpg" alt="Smart Classroom and Science Labs" />
+                <div class="slide-overlay">
+                    <div class="slide-content">
+                        <span class="slide-tag">STEM & Smart Learning</span>
+                        <h1>Interactive Classrooms & Modern Computer Labs</h1>
+                        <p>Hands-on science, coding, and project-based learning designed to prepare students for top national opportunities.</p>
+                        <a href="#academics" class="btn-gold">View Curriculum</a>
+                        <a href="#inquiry" class="btn-outline-white">Book Campus Visit</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-arrow prev" type="button" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="slider-arrow next" type="button" onclick="moveSlide(1)">&#10095;</button>
+            <div class="slider-dots">
+                <button class="dot active" type="button" onclick="setSlide(0)"></button>
+                <button class="dot" type="button" onclick="setSlide(1)"></button>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-wrap" style="padding-top:0; padding-bottom:20px;">
+        <div class="stats-strip">
+            <div class="stat-box"><strong>@Model.TotalStudents+</strong><span>Enrolled Students</span></div>
+            <div class="stat-box"><strong>@Model.TotalStaff+</strong><span>Dedicated Faculty</span></div>
+            <div class="stat-box"><strong>@Model.HostelTotalBeds Beds</strong><span>Hostel Capacity</span></div>
+            <div class="stat-box"><strong>100%</strong><span>Digital Parent Alerts</span></div>
+        </div>
+    </div>
+
+    <section id="about" class="section-wrap">
+        <h2 class="section-title">Welcome to Holy Child Public School</h2>
+        <p class="section-sub">Committed to holistic education, discipline, and modern technology integration since inception.</p>
+        <div class="card-grid">
+            <div class="clean-card">
+                <h3>Our Vision</h3>
+                <p style="color:var(--text-muted);">To nurture confident, curious, and ethical learners equipped with strong academic fundamentals and real-world problem-solving skills.</p>
+            </div>
+            <div class="clean-card">
+                <h3>Experienced Faculty</h3>
+                <p style="color:var(--text-muted);">Dedicated subject specialists and mentors providing personalized attention in small, interactive class sections.</p>
+            </div>
+            <div class="clean-card">
+                <h3>Parent-School Connect</h3>
+                <p style="color:var(--text-muted);">Real-time attendance SMS/Email notifications, digital fee tracking, and warm student birthday wishes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="academics" class="section-wrap" style="background:#ffffff; max-width:none; border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft);">
+        <div style="max-width:1240px; margin:0 auto;">
+            <h2 class="section-title">Academic Wings</h2>
+            <p class="section-sub">Structured curriculum from foundational years to senior secondary board preparation.</p>
+            <div class="card-grid">
+                <div class="clean-card">
+                    <span class="pill pill-blue">Classes I - V</span>
+                    <h3 style="margin-top:12px;">Primary Wing</h3>
+                    <p style="color:var(--text-muted);">Activity-based learning, English & Hindi fluency, foundational mathematics, and creative arts.</p>
+                </div>
+                <div class="clean-card">
+                    <span class="pill pill-amber">Classes VI - VIII</span>
+                    <h3 style="margin-top:12px;">Middle Wing</h3>
+                    <p style="color:var(--text-muted);">Hands-on science labs, computer programming basics, debates, and Olympiad coaching.</p>
+                </div>
+                <div class="clean-card">
+                    <span class="pill pill-green">Classes IX - XII</span>
+                    <h3 style="margin-top:12px;">Senior Secondary</h3>
+                    <p style="color:var(--text-muted);">Science (PCM/PCB), Commerce, and Humanities streams with dedicated board & career mentoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="campus" class="section-wrap">
+        <h2 class="section-title">Campus & Hostel Life</h2>
+        <p class="section-sub">Safe, vibrant environment built for academic focus and all-round development.</p>
+        <div class="card-grid">
+            <div class="clean-card">
+                <h3>Residential Hostels</h3>
+                <p style="color:var(--text-muted);">Separate Himalaya Boys Block and Sharda Girls Block with 24x7 warden care and clean rooms.</p>
+            </div>
+            <div class="clean-card">
+                <h3>Smart Labs & Library</h3>
+                <p style="color:var(--text-muted);">High-speed computer lab, well-stocked library, and modern physics, chemistry & biology laboratories.</p>
+            </div>
+            <div class="clean-card">
+                <h3>Sports & Co-Curricular</h3>
+                <p style="color:var(--text-muted);">Cricket, basketball, athletics, music, and annual cultural events for balanced student growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="notices" class="section-wrap" style="padding-top:10px;">
+        <h2 class="section-title">Notice Board & Announcements</h2>
+        <p class="section-sub">Latest circulars and academic updates for students and parents.</p>
+        <table class="notice-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Announcement</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@DateTime.Today.ToString("dd MMM yyyy")</td>
+                    <td>Online Admission Inquiries open for Academic Session 2026-27 (Day Scholars & Hostelers).</td>
+                    <td><span class="pill pill-green">Admissions</span></td>
+                </tr>
+                <tr>
+                    <td>@DateTime.Today.AddDays(-2).ToString("dd MMM yyyy")</td>
+                    <td>Parent-Teacher Meeting scheduled this Saturday from 10:00 AM to 1:30 PM.</td>
+                    <td><span class="pill pill-blue">Academic</span></td>
+                </tr>
+                <tr>
+                    <td>@DateTime.Today.AddDays(-5).ToString("dd MMM yyyy")</td>
+                    <td>Winter uniform and morning assembly timings updated effective Monday.</td>
+                    <td><span class="pill pill-amber">Circular</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="inquiry" class="section-wrap" style="padding-top:10px;">
+        <div class="clean-card" style="padding:34px;">
+            <h2 class="section-title">Online Admission Inquiry</h2>
+            <p class="section-sub">Submit student details below — inquiries are routed directly to our School CRM with SMS/Email confirmation.</p>
+            <form asp-action="SubmitInquiry" method="post" class="inquiry-grid">
+                <div>
+                    <label>Student Name</label>
+                    <input class="form-control-light" name="studentName" required placeholder="e.g. Aarohi Bisht" />
+                </div>
+                <div>
+                    <label>Applying for Class</label>
+                    <input class="form-control-light" name="targetClass" value="9-A" />
+                </div>
+                <div>
+                    <label>Parent Phone</label>
+                    <input class="form-control-light" name="parentPhone" required placeholder="+91-98XXXXXXXX" />
+                </div>
+                <div>
+                    <label>Parent Email</label>
+                    <input class="form-control-light" type="email" name="parentEmail" placeholder="parent@example.com" />
+                </div>
+                <div style="grid-column:1 / -1;">
+                    <label>Message / Hostel Requirement</label>
+                    <input class="form-control-light" name="message" placeholder="Day scholar or hostel inquiry..." />
+                </div>
+                <div>
+                    <button type="submit" class="btn-gold">Submit Admission Inquiry</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <strong>Holy Child Public School</strong> — Rudrapur, Uttarakhand<br />
+        <small>&copy; @DateTime.Now.Year All Rights Reserved | Integrated with SchoolCRM Pro</small>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('#heroStage .slide');
+        const dots = document.querySelectorAll('#heroStage .dot');
+        const stage = document.getElementById('heroStage');
+
+        function setSlide(idx) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (idx + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        function moveSlide(delta) { setSlide(currentSlide + delta); }
+        setInterval(() => moveSlide(1), 5500);
+
+        // 3D perspective tilt following mouse movement over the front slider
+        stage.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            stage.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+        });
+        stage.addEventListener('mouseleave', () => {
+            stage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+    </script>
+</body>
+</html>

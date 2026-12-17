@@ -1,0 +1,91 @@
+@model List<SchoolManagementSystem.Models.Student>
+@{
+    ViewData["Title"] = "Students & Admission";
+    var rooms = ViewBag.Rooms as List<SchoolManagementSystem.Models.HostelRoom> ?? new();
+}
+
+<h1 style="margin-top:0;">Students & Admission</h1>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">New Student Admission</h2>
+    <form asp-action="AddStudent" method="post" class="form-grid">
+        <div>
+            <label>Full Name</label>
+            <input class="input-glass" name="fullName" required placeholder="e.g. Kabir Rawat" />
+        </div>
+        <div>
+            <label>Class & Section</label>
+            <input class="input-glass" name="classSection" value="10-A" />
+        </div>
+        <div>
+            <label>Date of Birth</label>
+            <input class="input-glass" type="date" name="dateOfBirth" required />
+        </div>
+        <div>
+            <label>Parent Phone (SMS)</label>
+            <input class="input-glass" name="parentPhone" placeholder="+91-98XXXXXXXX" />
+        </div>
+        <div>
+            <label>Parent Email</label>
+            <input class="input-glass" type="email" name="parentEmail" placeholder="parent@example.com" />
+        </div>
+        <div>
+            <label>Hostel Resident</label>
+            <select class="input-glass" name="isHostelResident">
+                <option value="false">Day Scholar</option>
+                <option value="true">Hostel Resident</option>
+            </select>
+        </div>
+        <div>
+            <label>Hostel Room</label>
+            <select class="input-glass" name="hostelRoomNo">
+                <option value="-">None</option>
+                @foreach (var r in rooms)
+                {
+                    <option value="@r.RoomNo">@r.RoomNo (@r.OccupiedCount/@r.Capacity)</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Fee Status</label>
+            <select class="input-glass" name="feeStatus">
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+            </select>
+        </div>
+        <div>
+            <button type="submit" class="btn-glass" style="width:100%;">Admit Student</button>
+        </div>
+    </form>
+</div>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Enrolled Students (@Model.Count)</h2>
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>Adm No</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>DOB</th>
+                <th>Parent Contact</th>
+                <th>Hostel</th>
+                <th>Fee</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.AdmissionNo</td>
+                    <td>@s.FullName @if (s.IsBirthdayToday) { <span class="badge-glass badge-amber">Birthday</span> }</td>
+                    <td>@s.ClassSection</td>
+                    <td>@s.DateOfBirth.ToString("dd MMM yyyy")</td>
+                    <td>@s.ParentPhone<br /><small style="color:var(--text-muted)">@s.ParentEmail</small></td>
+                    <td>@(s.IsHostelResident ? s.HostelRoomNo : "Day Scholar")</td>
+                    <td><span class="badge-glass @(s.FeeStatus == "Paid" ? "badge-green" : "badge-amber")">@s.FeeStatus</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

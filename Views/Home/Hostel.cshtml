@@ -1,0 +1,57 @@
+@model List<SchoolManagementSystem.Models.HostelRoom>
+@{
+    ViewData["Title"] = "Hostel Management";
+    var students = ViewBag.Students as List<SchoolManagementSystem.Models.Student> ?? new();
+}
+
+<h1 style="margin-top:0;">Hostel Management</h1>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Allocate / Transfer Hostel Room</h2>
+    <form asp-action="AllocateRoom" method="post" class="form-grid">
+        <div>
+            <label>Select Student</label>
+            <select class="input-glass" name="studentId">
+                @foreach (var s in students)
+                {
+                    <option value="@s.Id">@s.FullName (@s.ClassSection) — Current: @s.HostelRoomNo</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Target Room</label>
+            <select class="input-glass" name="roomNo">
+                @foreach (var r in Model)
+                {
+                    <option value="@r.RoomNo">@r.RoomNo - @r.BlockName (@r.OccupiedCount/@r.Capacity beds)</option>
+                }
+            </select>
+        </div>
+        <div>
+            <button type="submit" class="btn-glass" style="width:100%;">Allocate Room</button>
+        </div>
+    </form>
+</div>
+
+<div class="stat-grid">
+    @foreach (var room in Model)
+    {
+        <div class="glass-card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0;">Room @room.RoomNo</h3>
+                <span class="badge-glass @(room.OccupiedCount < room.Capacity ? "badge-green" : "badge-red")">@room.OccupiedCount / @room.Capacity Beds</span>
+            </div>
+            <p style="color:var(--text-muted); margin:6px 0 12px;">@room.BlockName</p>
+            <div style="font-size:0.9rem;">
+                @if (room.OccupantNames.Any())
+                {
+                    @string.Join(", ", room.OccupantNames)
+                }
+                else
+                {
+                    <span style="color:var(--text-muted);">Vacant Room</span>
+                }
+            </div>
+        </div>
+    }
+</div>

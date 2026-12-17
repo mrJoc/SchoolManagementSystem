@@ -1,0 +1,81 @@
+@model List<SchoolManagementSystem.Models.StaffMember>
+@{
+    ViewData["Title"] = "Faculty & Teacher Salary";
+}
+
+<h1 style="margin-top:0;">Faculty & Teacher Salary Management</h1>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Add Teacher / Staff</h2>
+    <form asp-action="AddStaff" method="post" class="form-grid">
+        <div>
+            <label>Full Name</label>
+            <input class="input-glass" name="fullName" required placeholder="e.g. Sunita Bisht" />
+        </div>
+        <div>
+            <label>Role</label>
+            <input class="input-glass" name="role" placeholder="Physics Teacher" />
+        </div>
+        <div>
+            <label>Department</label>
+            <input class="input-glass" name="department" placeholder="Science" />
+        </div>
+        <div>
+            <label>Date of Birth</label>
+            <input class="input-glass" type="date" name="dateOfBirth" required />
+        </div>
+        <div>
+            <label>Phone</label>
+            <input class="input-glass" name="phone" placeholder="+91-94XXXXXXXX" />
+        </div>
+        <div>
+            <label>Email</label>
+            <input class="input-glass" type="email" name="email" placeholder="staff@schoolcrm.in" />
+        </div>
+        <div>
+            <label>Base Salary (Rs.)</label>
+            <input class="input-glass" type="number" name="baseSalary" value="40000" />
+        </div>
+        <div>
+            <button type="submit" class="btn-glass" style="width:100%;">Add Staff</button>
+        </div>
+    </form>
+</div>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Monthly Payroll & Staff Directory</h2>
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>Emp Code</th>
+                <th>Name</th>
+                <th>Role & Dept</th>
+                <th>Base Salary</th>
+                <th>Attendance</th>
+                <th>Net Payable</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emp in Model)
+            {
+                <tr>
+                    <td>@emp.EmployeeCode</td>
+                    <td>@emp.FullName @if (emp.IsBirthdayToday) { <span class="badge-glass badge-amber">Birthday</span> }</td>
+                    <td>@emp.Role<br /><small style="color:var(--text-muted)">@emp.Department</small></td>
+                    <td>Rs. @emp.BaseSalary.ToString("N0")</td>
+                    <td>@emp.DaysPresent / @emp.TotalWorkingDays days</td>
+                    <td><strong>Rs. @emp.NetPayableSalary.ToString("N0")</strong></td>
+                    <td><span class="badge-glass @(emp.SalaryPaid ? "badge-green" : "badge-amber")">@(emp.SalaryPaid ? "Paid" : "Pending")</span></td>
+                    <td>
+                        <form asp-action="ToggleSalaryPaid" method="post">
+                            <input type="hidden" name="id" value="@emp.Id" />
+                            <button type="submit" class="btn-sm-glass">@(emp.SalaryPaid ? "Mark Pending" : "Pay & Notify")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

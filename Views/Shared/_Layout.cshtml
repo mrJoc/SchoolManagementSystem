@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - School CRM</title>
+    <link rel="stylesheet" href="~/css/glass.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">School<span>CRM</span> Pro</div>
+            <a class="nav-link-glass" asp-controller="Home" asp-action="Index">Public Website</a>
+            <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")" asp-controller="Home" asp-action="Dashboard">CRM Dashboard</a>
+            <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Students" ? "active" : "")" asp-controller="Home" asp-action="Students">Students & Admission</a>
+            <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Staff" ? "active" : "")" asp-controller="Home" asp-action="Staff">Faculty & Salary</a>
+            <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Attendance" ? "active" : "")" asp-controller="Home" asp-action="Attendance">Attendance</a>
+            <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Hostel" ? "active" : "")" asp-controller="Home" asp-action="Hostel">Hostel Management</a>
+            <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Notifications" ? "active" : "")" asp-controller="Home" asp-action="Notifications">SMS / Email & Birthdays</a>
+            <form asp-controller="Home" asp-action="Logout" method="post" style="margin-top:auto; padding-top:14px;">
+                <button type="submit" class="btn-sm-glass" style="width:100%;">Logout (@User.Identity?.Name)</button>
+            </form>
+        </aside>
+
+        <main class="main-content">
+            @if (TempData["Toast"] != null)
+            {
+                <div class="toast-glass">@TempData["Toast"]</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+</body>
+</html>

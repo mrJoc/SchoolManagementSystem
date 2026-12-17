@@ -1,0 +1,86 @@
+@model List<SchoolManagementSystem.Models.Student>
+@{
+    ViewData["Title"] = "Attendance";
+    var staff = ViewBag.Staff as List<SchoolManagementSystem.Models.StaffMember> ?? new();
+}
+
+<h1 style="margin-top:0;">Daily Attendance Tracker (@DateTime.Today.ToString("dd MMM yyyy"))</h1>
+<p style="color:var(--text-muted);">Marking a student Absent automatically dispatches an SMS + Email alert to parents.</p>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Student Attendance</h2>
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>Adm No</th>
+                <th>Student</th>
+                <th>Class</th>
+                <th>Status</th>
+                <th>Mark</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                var badgeClass = s.TodayAttendance == "Present" ? "badge-green" : (s.TodayAttendance == "Late" ? "badge-amber" : "badge-red");
+                <tr>
+                    <td>@s.AdmissionNo</td>
+                    <td>@s.FullName</td>
+                    <td>@s.ClassSection</td>
+                    <td><span class="badge-glass @badgeClass">@s.TodayAttendance</span></td>
+                    <td style="display:flex; gap:6px;">
+                        <form asp-action="MarkStudentAttendance" method="post">
+                            <input type="hidden" name="id" value="@s.Id" />
+                            <input type="hidden" name="status" value="Present" />
+                            <button type="submit" class="btn-sm-glass">Present</button>
+                        </form>
+                        <form asp-action="MarkStudentAttendance" method="post">
+                            <input type="hidden" name="id" value="@s.Id" />
+                            <input type="hidden" name="status" value="Absent" />
+                            <button type="submit" class="btn-sm-glass">Absent (Alert)</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Faculty & Staff Attendance</h2>
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Mark</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emp in staff)
+            {
+                var badgeClass = emp.TodayAttendance == "Present" ? "badge-green" : "badge-red";
+                <tr>
+                    <td>@emp.EmployeeCode</td>
+                    <td>@emp.FullName</td>
+                    <td>@emp.Role</td>
+                    <td><span class="badge-glass @badgeClass">@emp.TodayAttendance</span></td>
+                    <td style="display:flex; gap:6px;">
+                        <form asp-action="MarkStaffAttendance" method="post">
+                            <input type="hidden" name="id" value="@emp.Id" />
+                            <input type="hidden" name="status" value="Present" />
+                            <button type="submit" class="btn-sm-glass">Present</button>
+                        </form>
+                        <form asp-action="MarkStaffAttendance" method="post">
+                            <input type="hidden" name="id" value="@emp.Id" />
+                            <input type="hidden" name="status" value="Absent" />
+                            <button type="submit" class="btn-sm-glass">Absent</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

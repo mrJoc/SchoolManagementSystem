@@ -1,0 +1,90 @@
+@model List<SchoolManagementSystem.Models.NotificationLog>
+@{
+    ViewData["Title"] = "SMS / Email & Birthday Wishes";
+}
+
+<h1 style="margin-top:0;">SMS / Email Notification & Birthday Wishes</h1>
+
+<div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div>
+        <h2 style="margin:0;">Automated Birthday Wishes (Students & Staff)</h2>
+        <p style="margin:4px 0 0; color:var(--text-muted);">Send personalized SMS + Email birthday greetings to all celebrants scheduled today.</p>
+    </div>
+    <form asp-action="SendBirthdayWishes" method="post">
+        <input type="hidden" name="returnTo" value="Notifications" />
+        <button type="submit" class="btn-glass">Send Today's Birthday Wishes</button>
+    </form>
+</div>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Compose Custom SMS / Email Alert</h2>
+    <form asp-action="SendNotification" method="post" class="form-grid">
+        <div>
+            <label>Channel</label>
+            <select class="input-glass" name="channel">
+                <option value="SMS + Email">SMS + Email</option>
+                <option value="SMS">SMS Only</option>
+                <option value="Email">Email Only</option>
+            </select>
+        </div>
+        <div>
+            <label>Category</label>
+            <select class="input-glass" name="category">
+                <option value="Fee Reminder">Fee Reminder</option>
+                <option value="Attendance">Attendance Alert</option>
+                <option value="Holiday Notice">Holiday Notice</option>
+                <option value="General">General</option>
+            </select>
+        </div>
+        <div>
+            <label>Recipient Name</label>
+            <input class="input-glass" name="recipientName" required placeholder="Parent / Staff Name" />
+        </div>
+        <div>
+            <label>Phone</label>
+            <input class="input-glass" name="phone" placeholder="+91-98XXXXXXXX" />
+        </div>
+        <div>
+            <label>Email</label>
+            <input class="input-glass" type="email" name="email" placeholder="recipient@example.com" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label>Message</label>
+            <input class="input-glass" name="message" required placeholder="Enter SMS / Email notification text..." />
+        </div>
+        <div>
+            <button type="submit" class="btn-glass">Dispatch Notification</button>
+        </div>
+    </form>
+</div>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Notification Delivery Log (@Model.Count)</h2>
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Channel</th>
+                <th>Category</th>
+                <th>Recipient</th>
+                <th>Contact</th>
+                <th>Message</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var log in Model)
+            {
+                <tr>
+                    <td>@log.SentAt.ToString("dd MMM HH:mm")</td>
+                    <td><span class="badge-glass badge-blue">@log.Channel</span></td>
+                    <td>@log.Category</td>
+                    <td>@log.RecipientName</td>
+                    <td>@log.TargetContact</td>
+                    <td>@log.Message</td>
+                    <td><span class="badge-glass badge-green">@log.Status</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
