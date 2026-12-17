@@ -19,6 +19,7 @@ A full-stack **Public School Website & Admin CRM Portal** built with **C# and AS
    - **Students & Admission:** Student enrollment, parent contacts, fee tracking, and admission confirmation alerts
    - **Faculty & Teacher Salary:** Attendance-linked net payable salary calculation and 1-click Pay & Notify
    - **Daily Attendance:** Student & Staff attendance with automatic parent SMS/Email alerts when marked Absent
+   - **Lecture & Timetable Management:** Subject, teacher, class, time slot, room/lab scheduling, and syllabus topic completion tracking
    - **Hostel Management:** Boys & Girls hostel blocks, bed capacity tracking, and room transfers
    - **SMS / Email & Birthday Wishes:** Custom alert composer, 1-click Birthday Wishes for students & staff, and delivery logs
 

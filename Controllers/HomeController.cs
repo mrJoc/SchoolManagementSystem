@@ -219,6 +219,47 @@ namespace SchoolManagementSystem.Controllers
             return RedirectToAction(nameof(Attendance));
         }
 
+        // Displays lecture timetable and syllabus topic tracker
+        [Authorize]
+        public IActionResult Lectures()
+        {
+            ViewBag.Staff = _data.GetStaff();
+            return View(_data.GetLectures());
+        }
+
+        // Schedules a new lecture with assigned teacher, class, time slot, and topic
+        [Authorize]
+        [HttpPost]
+        public IActionResult AddLecture(string subject, string teacherName, string classSection, string dayOfWeek, string timeSlot, string roomNo, string topic)
+        {
+            if (!string.IsNullOrWhiteSpace(subject))
+            {
+                _data.AddLecture(new LectureSession
+                {
+                    Subject = subject.Trim(),
+                    TeacherName = string.IsNullOrWhiteSpace(teacherName) ? "Faculty" : teacherName.Trim(),
+                    ClassSection = string.IsNullOrWhiteSpace(classSection) ? "10-A" : classSection.Trim(),
+                    DayOfWeek = string.IsNullOrWhiteSpace(dayOfWeek) ? "Monday" : dayOfWeek,
+                    TimeSlot = string.IsNullOrWhiteSpace(timeSlot) ? "09:00 AM - 09:45 AM" : timeSlot.Trim(),
+                    RoomNo = string.IsNullOrWhiteSpace(roomNo) ? "Room 101" : roomNo.Trim(),
+                    Topic = topic?.Trim() ?? "Regular Syllabus",
+                    Status = "Scheduled"
+                });
+                TempData["Toast"] = $"Lecture '{subject.Trim()}' scheduled for Class {classSection}.";
+            }
+            return RedirectToAction(nameof(Lectures));
+        }
+
+        // Toggles lecture completion status (Scheduled / Completed)
+        [Authorize]
+        [HttpPost]
+        public IActionResult ToggleLectureStatus(int id)
+        {
+            _data.ToggleLectureStatus(id);
+            TempData["Toast"] = "Lecture status updated.";
+            return RedirectToAction(nameof(Lectures));
+        }
+
         [Authorize]
         public IActionResult Hostel()
         {

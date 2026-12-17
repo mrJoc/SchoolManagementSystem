@@ -74,6 +74,20 @@ namespace SchoolManagementSystem.Models
         public List<StaffMember> Staff { get; set; } = new();
         public List<HostelRoom> HostelRooms { get; set; } = new();
         public List<NotificationLog> Notifications { get; set; } = new();
+        public List<LectureSession> Lectures { get; set; } = new();
+    }
+
+    public class LectureSession
+    {
+        public int Id { get; set; }
+        public string Subject { get; set; } = string.Empty;
+        public string TeacherName { get; set; } = string.Empty;
+        public string ClassSection { get; set; } = string.Empty;
+        public string DayOfWeek { get; set; } = "Monday";
+        public string TimeSlot { get; set; } = "09:00 AM - 09:45 AM";
+        public string RoomNo { get; set; } = "Room 101";
+        public string Topic { get; set; } = string.Empty;
+        public string Status { get; set; } = "Scheduled";
     }
 
     public class DashboardViewModel

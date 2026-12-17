@@ -18,6 +18,7 @@
             <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Students" ? "active" : "")" asp-controller="Home" asp-action="Students">Students & Admission</a>
             <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Staff" ? "active" : "")" asp-controller="Home" asp-action="Staff">Faculty & Salary</a>
             <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Attendance" ? "active" : "")" asp-controller="Home" asp-action="Attendance">Attendance</a>
+            <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Lectures" ? "active" : "")" asp-controller="Home" asp-action="Lectures">Lectures & Timetable</a>
             <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Hostel" ? "active" : "")" asp-controller="Home" asp-action="Hostel">Hostel Management</a>
             <a class="nav-link-glass @(ViewContext.RouteData.Values["action"]?.ToString() == "Notifications" ? "active" : "")" asp-controller="Home" asp-action="Notifications">SMS / Email & Birthdays</a>
             <form asp-controller="Home" asp-action="Logout" method="post" style="margin-top:auto; padding-top:14px;">

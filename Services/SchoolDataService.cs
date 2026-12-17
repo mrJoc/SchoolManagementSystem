@@ -64,6 +64,12 @@ namespace SchoolManagementSystem.Services
                 Notifications = new List<NotificationLog>
                 {
                     new() { Id = 1, Channel = "SMS + Email", Category = "Attendance", RecipientName = "Rohan Bisht (Parent)", TargetContact = "+91-9755544433", Message = "Dear Parent, Rohan Bisht (9-B) is marked Absent today.", SentAt = DateTime.Now.AddHours(-2), Status = "Delivered" }
+                },
+                Lectures = new List<LectureSession>
+                {
+                    new() { Id = 1, Subject = "Mathematics", TeacherName = "Rajeshwar Pant", ClassSection = "10-A", DayOfWeek = "Monday", TimeSlot = "09:00 AM - 09:45 AM", RoomNo = "Room 101", Topic = "Quadratic Equations & Applications", Status = "Completed" },
+                    new() { Id = 2, Subject = "Computer Science", TeacherName = "Meera Rawat", ClassSection = "12-Sci", DayOfWeek = "Monday", TimeSlot = "10:00 AM - 10:45 AM", RoomNo = "CS Lab 1", Topic = "C# Object-Oriented Programming & SQL", Status = "Scheduled" },
+                    new() { Id = 3, Subject = "Physics", TeacherName = "Rajeshwar Pant", ClassSection = "9-B", DayOfWeek = "Tuesday", TimeSlot = "11:00 AM - 11:45 AM", RoomNo = "Lab 2", Topic = "Laws of Motion & Friction", Status = "Scheduled" }
                 }
             };
 
@@ -102,6 +108,33 @@ namespace SchoolManagementSystem.Services
         public List<StaffMember> GetStaff() { lock (_lock) return _store.Staff.ToList(); }
         public List<HostelRoom> GetHostelRooms() { lock (_lock) return _store.HostelRooms.ToList(); }
         public List<NotificationLog> GetNotifications() { lock (_lock) return _store.Notifications.OrderByDescending(n => n.SentAt).ToList(); }
+        public List<LectureSession> GetLectures() { lock (_lock) return (_store.Lectures ??= new()).ToList(); }
+
+        // Adds a new lecture slot to the school timetable and persists to JSON store
+        public void AddLecture(LectureSession lecture)
+        {
+            lock (_lock)
+            {
+                _store.Lectures ??= new();
+                lecture.Id = _store.Lectures.Count > 0 ? _store.Lectures.Max(l => l.Id) + 1 : 1;
+                _store.Lectures.Add(lecture);
+                SaveUnsafe(_store);
+            }
+        }
+
+        // Toggles a scheduled lecture between Scheduled and Completed
+        public void ToggleLectureStatus(int id)
+        {
+            lock (_lock)
+            {
+                var lec = (_store.Lectures ??= new()).FirstOrDefault(l => l.Id == id);
+                if (lec != null)
+                {
+                    lec.Status = lec.Status == "Completed" ? "Scheduled" : "Completed";
+                    SaveUnsafe(_store);
+                }
+            }
+        }
 
         public void AddStudent(Student student)
         {

@@ -1,0 +1,94 @@
+@model List<SchoolManagementSystem.Models.LectureSession>
+@{
+    ViewData["Title"] = "Lecture & Timetable Management";
+    var staff = ViewBag.Staff as List<SchoolManagementSystem.Models.StaffMember> ?? new();
+}
+
+<h1 style="margin-top:0;">Lecture & Timetable Management</h1>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Schedule New Lecture</h2>
+    <form asp-action="AddLecture" method="post" class="form-grid">
+        <div>
+            <label>Subject</label>
+            <input class="input-glass" name="subject" required placeholder="e.g. Mathematics" />
+        </div>
+        <div>
+            <label>Teacher</label>
+            <select class="input-glass" name="teacherName">
+                @foreach (var emp in staff)
+                {
+                    <option value="@emp.FullName">@emp.FullName (@emp.Department)</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Class & Section</label>
+            <input class="input-glass" name="classSection" value="10-A" />
+        </div>
+        <div>
+            <label>Day</label>
+            <select class="input-glass" name="dayOfWeek">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+            </select>
+        </div>
+        <div>
+            <label>Time Slot</label>
+            <input class="input-glass" name="timeSlot" value="09:00 AM - 09:45 AM" />
+        </div>
+        <div>
+            <label>Room / Lab</label>
+            <input class="input-glass" name="roomNo" value="Room 101" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <label>Lecture Topic / Syllabus Notes</label>
+            <input class="input-glass" name="topic" placeholder="e.g. Trigonometry & Heights" />
+        </div>
+        <div>
+            <button type="submit" class="btn-glass">Schedule Lecture</button>
+        </div>
+    </form>
+</div>
+
+<div class="glass-card">
+    <h2 style="margin-top:0;">Class Lecture Schedule (@Model.Count)</h2>
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>Day & Time</th>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Teacher</th>
+                <th>Room</th>
+                <th>Topic</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var lec in Model)
+            {
+                <tr>
+                    <td><strong>@lec.DayOfWeek</strong><br /><small style="color:var(--text-muted)">@lec.TimeSlot</small></td>
+                    <td>@lec.ClassSection</td>
+                    <td>@lec.Subject</td>
+                    <td>@lec.TeacherName</td>
+                    <td>@lec.RoomNo</td>
+                    <td>@lec.Topic</td>
+                    <td><span class="badge-glass @(lec.Status == "Completed" ? "badge-green" : "badge-blue")">@lec.Status</span></td>
+                    <td>
+                        <form asp-action="ToggleLectureStatus" method="post">
+                            <input type="hidden" name="id" value="@lec.Id" />
+                            <button type="submit" class="btn-sm-glass">@(lec.Status == "Completed" ? "Reopen" : "Mark Completed")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
